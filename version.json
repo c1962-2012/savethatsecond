@@ -1,29 +1,29 @@
 {
-  "version": "1.0.5",
-  "date": "01/12/2026",
+  "version": "1.0.6",
+  "date": "06/12/2026",
   "news": [
-    "🔧 Piccole correzioni."
+    "🌍 L'app si apre nella lingua del tuo computer. ⚽ Nuovo collegamento a Cronagol."
   ],
   "news_en": [
-    "🔧 Small fixes."
+    "🌍 The app opens in your computer's language. ⚽ New link to Cronagol."
   ],
   "news_es": [
-    "🔧 Pequeñas correcciones."
+    "🌍 La app se abre en el idioma de tu ordenador. ⚽ Nuevo enlace a Cronagol."
   ],
   "news_pt": [
-    "🔧 Pequenas correções."
+    "🌍 O app abre no idioma do seu computador. ⚽ Novo link para o Cronagol."
   ],
   "news_de": [
-    "🔧 Kleine Korrekturen."
+    "🌍 Die App öffnet sich in der Sprache deines Computers. ⚽ Neuer Link zu Cronagol."
   ],
   "news_fr": [
-    "🔧 Petites corrections."
+    "🌍 L'application s'ouvre dans la langue de ton ordinateur. ⚽ Nouveau lien vers Cronagol."
   ],
   "news_tr": [
-    "🔧 Küçük düzeltmeler."
+    "🌍 Uygulama bilgisayarının dilinde açılır. ⚽ Cronagol'a yeni bağlantı."
   ],
   "news_pl": [
-    "🔧 Drobne poprawki."
+    "🌍 Aplikacja otwiera się w języku komputera. ⚽ Nowy link do Cronagol."
   ],
   "minVersion": "1.0",
   "requiredReason": ""
