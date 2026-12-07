@@ -878,12 +878,16 @@ function testCode(c){return LOCALE&&/^RIVEDI-PROVA-(PRO|SUB)$/i.test((c||"").tri
 let lastSubs=false; // dopo gumroadCheck: true se il codice comprende i sottotitoli
 // codice del proprietario (solo l'impronta SHA-256: il codice vero non è scritto qui): Completo per sempre, senza Gumroad
 const OWNER_HASH="75adfa9354c68503f05f04f21b1b7c4791dfc8052054482b41cf26ddaf8fe549";
-// 10 codici regalo del proprietario (solo le impronte): danno il Completo per sempre, senza Gumroad
-const GIFT_HASHES=["4dd4870692187799cfc63e45fe34dc2da0592b2342db300ded675dc65ef941c2","ffa16c2c2f566b983fa9ac8c1c52f2d7a47d4dbd37fffc3749eaa969c31fcfa2","c487a5e58eb0ea4d68aa69a88e66e1af16afbb8197a003af3142a4fe95419f2f","a2f40b753f251f1e61a28a8fbb91403cd1ca538728913da342299cd1446bae4d","6b69107102b2605656954a1d29121e6939063ada2a237c68ee0dda564debd8e0","f23e4ef47440338d2cefd66d54d37f4e4fd21b7bb5c078f440e933cee3b674c0","2ed242a7490ea6bb3a9b3ac260f88c7fd58e3036c3a236e99984d200e32f70ac","c2c464dc32b56053bb462cec74011ccb4874ba0dd58162867677aa0210834ded","e2a465fec677dcbeebd18d8325287ca0f825224a9667fd70b6e80ccb5f2dc55a","1ab1f1a05bbf95ad66327497e653c3d7f207cfd92b69bf95968c362e54d4d882"];
+// codici regalo del proprietario (solo le impronte), senza Gumroad: 5 danno il Completo (STS-COMPLETO-…), 5 solo il Pro (STS-PRO-…)
+const GIFT_FULL_HASHES=["5af7dcc6bb46d874fc7255792bd8673d0f7f944f5675f299c9550b60dbf2fe9b","453947ecfc031a63185bcc034f4e658074ef76e370c5c26e2ee7c42ce9a3bfb3","fe0430468088b9ba81865197020ada2f2346f41b3236764e372ecd13c011d41d","344d1a6ca91950a28c4376c9f38f9312424143d39f032d241f5acada54ba9857","ef33c6e9dfed1c05c200768bb159c1437e7cd6e61ccf0fecec2bdbfcb96b70d5"];
+const GIFT_PRO_HASHES=["450ed35f0810818439b5824d1d396634bdaa358e001948a77e80050365bb8d9b","a310712583a066db7c3089a839cd64afc9a5da9f7618a5a9b968159a0a6846e0","255f5200abde684c4606cc588090891e46f4e258baeb8480850879fb6887f9f1","83930490d6aa42c6679cb597b20081a40d13054f12aacca4dbba764f4347e8c1","a607814b06708711f765e7c12cdfcb0a4064b0db08cb5b24b0219863bee3e8a2"];
 async function sha256hex(s){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function isOwner(c){try{const t=(c||"").trim();if(await sha256hex(t)===OWNER_HASH)return true;return GIFT_HASHES.includes(await sha256hex(t.toUpperCase()))}catch(e){return false}}
+// vero = proprietario o regalo Completo (Pro + sottotitoli)
+async function isOwner(c){try{const t=(c||"").trim();if(await sha256hex(t)===OWNER_HASH)return true;return GIFT_FULL_HASHES.includes(await sha256hex(t.toUpperCase()))}catch(e){return false}}
+async function isGiftPro(c){try{return GIFT_PRO_HASHES.includes(await sha256hex((c||"").trim().toUpperCase()))}catch(e){return false}}
 async function gumroadCheck(key,upgrade){ // "ok" | "no" | "rete"
  if(await isOwner(key)){lastSubs=true;return "ok"}
+ if(!upgrade&&await isGiftPro(key)){lastSubs=false;return "ok"}
  // codice Pro: prova prima il prodotto Pro, poi il prodotto "Completo"
  if(!upgrade&&!testCode(key)&&GUMROAD_FULL_ID){const r1=await gumroadCheck1(key,false);if(r1!=="no")return r1;const r2=await gumroadCheck1(key,"full");if(r2==="ok")lastSubs=true;return r2}
  return gumroadCheck1(key,upgrade)}
