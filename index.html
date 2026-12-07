@@ -877,7 +877,7 @@ const LOCALE=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 function testCode(c){return LOCALE&&/^RIVEDI-PROVA-(PRO|SUB)$/i.test((c||"").trim())}
 let lastSubs=false; // dopo gumroadCheck: true se il codice comprende i sottotitoli
 // codice del proprietario (solo l'impronta SHA-256: il codice vero non è scritto qui): Completo per sempre, senza Gumroad
-const OWNER_HASH="7861e8646d944e568576810669b8d81797b4646940795724d1fdb988fefd6ccf";
+const OWNER_HASH="75adfa9354c68503f05f04f21b1b7c4791dfc8052054482b41cf26ddaf8fe549";
 async function isOwner(c){try{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode((c||"").trim()));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")===OWNER_HASH}catch(e){return false}}
 async function gumroadCheck(key,upgrade){ // "ok" | "no" | "rete"
  if(await isOwner(key)){lastSubs=true;return "ok"}
